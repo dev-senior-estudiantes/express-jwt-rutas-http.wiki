@@ -26,7 +26,7 @@ Validation Rules:
 username: 3-50 caracteres, solo letras, números y guión bajo
 password: mínimo 6 caracteres
 Response Examples:
-```
+
 // Success (201)
 {
   "message": "User registered successfully"
@@ -36,20 +36,19 @@ Response Examples:
 {
   "message": "Username already exists"
 }
-```
 
 cURL Example:
 
-```
+
 curl -X POST http://localhost:3000/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"johndoe","password":"securepass123"}'
-```
+
 POST /login
 Autentica un usuario y retorna un token JWT.
 
 Request:
-```
+
 POST /api/auth/login
 Content-Type: application/json
 
@@ -57,10 +56,10 @@ Content-Type: application/json
   "username": "string",
   "password": "string"
 }
-```
+
 
 Response Examples:
-```
+
 // Success (200)
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -71,20 +70,19 @@ Response Examples:
 {
   "message": "Invalid credentials"
 }
-```
+
 GET /protected
 Accede a una ruta protegida que requiere autenticación.
 
 Request:
 
-```
 GET /api/auth/protected
 Authorization: Bearer <JWT_TOKEN>
-```
+
 
 Response:`
 
-```
+
 {
   "message": "This is a protected route",
   "user": {
